@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用手册 · 三亩记账</title>
+<meta name="description" content="三亩记账使用手册：记账、账户、资产、同步备份、iPhone 端与疑难排查。">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="topnav"><div class="inner">
+  <a class="brand" href="support.html">三亩记账</a>
+  <nav>
+    <a href="support.html">使用手册</a>
+    <a href="privacy.html">隐私政策</a>
+    <a href="terms.html">用户协议</a>
+  </nav>
+  <a class="cta" href="https://apps.apple.com/cn/app/id6833281712">App Store</a>
+</div></div>
+
+<div class="kb" id="kb">
+  <aside class="kb-side" id="kbSide">
+    <input class="kb-search" id="kbSearch" type="search" placeholder="搜索：同步、备份、退款…" autocomplete="off">
+    <div id="kbNav"></div>
+  </aside>
+
+  <main class="kb-main">
+    <button class="kb-toggle" id="kbToggle" type="button">☰ 手册目录</button>
+    <div id="kbArticle"></div>
+    <div class="kb-foot">
+      <a id="kbPrev" href="#/">← 上一篇</a>
+      <a href="mailto:support@qingx.org.cn">没解决？发邮件</a>
+      <a id="kbNext" href="#/">下一篇 →</a>
+    </div>
+  </main>
+</div>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>三亩记账</h4><p style="margin:0;line-height:1.7">本地优先的个人记账与资产管理工具。<br>iPhone · Mac · Apple Watch。</p></div>
+    
+    <div><h4>支持</h4><a href="support.html">使用手册</a><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="mailto:support@qingx.org.cn">support@qingx.org.cn</a></div>
+  </div>
+</div></footer>
+
+<script>
+const GROUPS = [
+  ["开始使用", ["start", "overview"]],
+  ["日常记账", ["add", "transactions", "categories"]],
+  ["账户与资产", ["accounts", "assets", "holdings", "virtual", "subscriptions", "social"]],
+  ["同步与数据", ["sync", "backup", "books"]],
+  ["iPhone", ["iphone"]],
+  ["外观与隐私", ["appearance", "privacy"]],
+  ["疑难排查", ["troubleshoot"]]
+];
+
+const A = {
+start: {t:"安装与第一次打开", h:`
+<p>三亩记账是 iPhone、Mac 双端应用，共用同一套数据结构。第一次打开时：</p>
+<ul>
+<li>先选「新建账本」或「打开已有账本」。Mac 默认把账本放在 App 自己的数据目录，也可以指定到「文稿」里你自己找得到的文件夹。</li>
+<li>账本是一个 SQLite 文件，不是账号。删掉 App 会连同本机账本一起删除，换机前务必确认云端同步或备份可用。</li>
+<li>首启会请求麦克风、语音识别、通知等权限，都可以先拒绝，之后在设置里再开。</li>
+</ul>
+<div class="tip">iPhone 与 Mac 用同一个 Apple ID 登录 iCloud，打开「同步与对账」后即可共用一本账。开发版与商店版数据相互隔离，不要混用。</div>
+<img src="img/manual/onboarding.png" alt="首次启动界面">
+`},
+overview: {t:"总览：一眼看清家底", h:`
+<p>总览从上到下是六块卡片：净资产、总资产、总负债、可用余额、本月支出、本月收入，下面接最近流水与趋势图。卡片顺序可以在设置里调整。</p>
+<ul>
+<li><b>净资产</b>＝账户余额＋实物资产＋投资持仓＋虚拟资产＋五险一金－负债。公积金、养老这类锁定资产是否计入，可在设置里关。</li>
+<li><b>可用余额</b>只算现金、储蓄卡、电子钱包；信用卡与花呗的欠款单列，不会把可用余额冲成负数。</li>
+<li><b>本月支出</b>是净额：支出减退款，不含转账、还款，所以不会把「还信用卡」重复算成消费。</li>
+<li>右上角的眼睛是隐私模式，点一下把所有金额换成圆点，再点恢复。</li>
+</ul>
+<img src="img/manual/overview.png" alt="总览界面">
+`},
+add: {t:"记一笔：六种类型", h:`
+<p>点右上角「记一笔」，先选类型，再填金额、账户、分类。六种类型的规则不同：</p>
+<ul>
+<li><b>支出 / 收入</b>：金额必须大于 0；支出会减少账户余额，收入增加。</li>
+<li><b>退款</b>：冲减同分类的支出，不计入收入。月报里支出按净额算。</li>
+<li><b>转账</b>：必须选对方账户，且不能是同一个账户；两边余额同时变化，不算消费。</li>
+<li><b>还款</b>：对方账户必须是信用卡、花呗或借入；还多少，欠款就减多少。</li>
+<li><b>调整</b>：可以正可以负，用来校准余额或补记差额。</li>
+</ul>
+<p>同一天、同金额、同账户会提示「这笔已存在」，旁边有「仍然记一笔」，确认后才记第二笔。</p>
+<div class="tip">iPhone 支持一句话记：输入「昨天买菜 38 块 5 用微信」，点「填入」会自动解析日期、金额、商户、账户和分类；解析不出的字段留空，不会覆盖你已经填好的值。</div>
+<img src="img/manual/add-form.png" alt="记一笔表单">
+`},
+transactions: {t:"流水：筛选、编辑与作废", h:`
+<p>流水页支持按月份、类型、账户、关键词筛选。每行右侧的「账户余」是这笔记完后付款账户的余额；信用卡、花呗显示欠款（负数）。</p>
+<ul>
+<li>点开一条可以改分类、编辑金额、作废。作废会回滚余额，但记录保留在作废列表里，可追溯。</li>
+<li>转账与还款在两侧账户都会出现：转出方一条，转入方一条，金额方向相反，不算支出。</li>
+<li>搜索是全局的，商户、备注、分类名都能搜到。</li>
+</ul>
+<img src="img/manual/transactions.png" alt="流水列表">
+`},
+categories: {t:"分类管理", h:`
+<p>设置 → 记账与账单 → 分类管理，可以新增、改名、停用支出/收入分类。</p>
+<ul>
+<li>停用只影响以后的选择器，历史流水仍然保留原分类，不会丢数据。</li>
+<li>删除分类前，先把历史流水改到别的分类；有引用的分类会被拦住。</li>
+<li>分类占比按净额计算，退款冲减同分类；负值分类不进占比，避免出现超过 100%。</li>
+</ul>
+`},
+accounts: {t:"账户与余额口径", h:`
+<p>账户分资产类（现金、储蓄卡、电子钱包、投资账户、其他资产）与负债类（信用卡、花呗、借入）。负债账户余额恒为负，填正数会自动折成欠款。</p>
+<ul>
+<li><b>余额 = 期初 + 流水</b>：默认开启。开着时余额由流水推导，校准会写一条「调整」流水，可追溯、可回滚；关掉才能直接手改余额。</li>
+<li><b>信用卡卡片</b>显示待还、账单周期、临时额度。手填应还就显示你填的数，自动口径才按账单周期算，同屏不会出现两个数。</li>
+<li><b>归档</b>后不出现在列表和净资产里，数据仍在账本中；有余额的账户会先提示还剩多少。</li>
+</ul>
+<div class="tip">账户用 uid 认，改名不会断掉流水；两台设备同名但不同 uid 的账户不会互相覆盖。</div>
+<img src="img/manual/accounts.png" alt="账户列表">
+`},
+assets: {t:"实物资产", h:`
+<p>登记电脑、相机、家电、自行车等，记录购入价、当前价值、位置、序列号。设置里可以开「按年折旧」：每年折 20%，保底 10%，不满一年不折。</p>
+<ul>
+<li>详情里会多一行「折旧后计入」，只影响合计与净资产，不改「当前价值」。</li>
+<li>卖出或送人时，改状态或归档；历史记录保留。</li>
+<li>实物资产按「现在能卖多少」估值，不是购物小票金额。</li>
+</ul>
+<img src="img/manual/assets-list.png" alt="实物资产列表">
+`},
+holdings: {t:"投资持仓", h:`
+<p>支持股票、ETF 与场外基金。行情来自公开接口，可在设置里按类型关掉联网查询，关掉后数值停在最后一次。</p>
+<ul>
+<li>每行三个按钮：编辑份额与成本、卖出、删除。卖出只减份额，成本价不变，不另算已实现盈亏；成交额按「调整」记进指定账户。</li>
+<li>持仓盈亏＝（现价－成本价）× 份额；占比按市值计算。</li>
+<li>行情可能延迟或有误差，只作参考，不构成投资建议。</li>
+</ul>
+<img src="img/manual/holdings-list.png" alt="持仓列表">
+`},
+virtual: {t:"虚拟资产", h:`
+<p>平台余额、点卡、钻石等。可手动刷新，也可以在设置里填 API 密钥自动刷新。密钥加密后只存本机，不写进账本、不同步。</p>
+<ul>
+<li>支持 DeepSeek、Kimi、小米 MiMo 等官方余额接口；接口不可用时保留上一次数值。</li>
+<li>虚拟资产计入净资产，但不算可用余额。</li>
+</ul>
+<img src="img/manual/virtual-list.png" alt="虚拟资产列表">
+`},
+subscriptions: {t:"订阅与固定支出", h:`
+<p>固定支出只做两件事：看有哪些、取消某一项。</p>
+<ul>
+<li>列表显示名称、金额、周期、下次扣费日；到期前按设置里的提前天数提醒。</li>
+<li><b>到期自动顺延</b>（默认开）：过了下次扣费日，App 会在启动、刷新或打开本页时把日期推到下一周期，保留原来的「几号」，遇到没有这一天的月份取月末（1 月 31 日 → 2 月 28 日 → 3 月 31 日）。只改日期，不会自动记账；可在设置 → 记账与账单关掉。</li>
+<li>删除＝取消这一项，不会动已经记过的流水，也不会再出现在待扣提醒里。</li>
+<li>软件不做自动扣款；实际支出请在「记一笔」里记。</li>
+</ul>
+<img src="img/manual/subscriptions-list.png" alt="固定支出列表">
+`},
+social: {t:"五险一金", h:`
+<p>公积金、养老、医保个人账户单列，不混进现金。可以在设置里每月自动计提，也可以手动补一笔。</p>
+<ul>
+<li>自动计提在 App 打开账本时补跑（Mac 启动/每次刷新，iPhone 每次打开）。当月要等到「计提日」当天或之后才计，默认 10 号，可设 1–28。</li>
+<li>数字按公开政策与你自己填的基数估算，不是官方数据；以公积金中心、社保经办机构为准。</li>
+<li>「是否计入净资产」可单独开关；关掉只影响总览，不改数据。</li>
+</ul>
+`},
+sync: {t:"云端同步与对账", h:`
+<p>同步走 Apple CloudKit 私有数据库：数据存在你自己的 Apple ID 下，开发者无权访问。默认自动同步，每分钟先上传、再拉取。</p>
+<ul>
+<li><b>待上传</b>显示本机还没传上去的变更；网络恢复后自动重试。</li>
+<li><b>冲突</b>会让逐条确认：保留本机、保留云端、或两边都要。不会静默覆盖。</li>
+<li><b>立即同步</b>是按云端为准做一次全量对账；换机、重装后先用它。</li>
+<li>同步只传白名单字段，不含余额快照、API 密钥、OCR 原文与图片路径。</li>
+</ul>
+<div class="tip">两台设备数字不一致时：先看「上次同步」时间，再点「立即同步」，最后看「当前账本」诊断行是否指向同一本账。</div>
+<img src="img/manual/settings-sync.png" alt="同步与对账">
+`},
+backup: {t:"备份、导出与恢复", h:`
+<p>设置 → 数据与备份：</p>
+<ul>
+<li><b>账本位置</b>：显示当前文件路径，可换文件夹、打开目录、查看收据目录。</li>
+<li><b>自动备份</b>：Mac 每 6 小时热备份，保留最近 120 份；内容没变不重复备份。</li>
+<li><b>导出</b>：整账导出 Excel（7 个工作表），也可以导出 CSV。</li>
+<li><b>导入</b>：只回灌账户、实物资产、虚拟资产与流水；认不出的类型会跳过并报数。</li>
+<li><b>回收站</b>：误删的账户、资产、持仓、订阅可以恢复。</li>
+</ul>
+<div class="tip">换机顺序：旧机「立即同步」→ 确认云端已更新 → 新机登录同一 Apple ID → 打开同步 → 「立即同步」。</div>
+<img src="img/manual/settings-backup.png" alt="数据与备份">
+`},
+books: {t:"多账本", h:`
+<p>个人、家庭、项目可以分成不同的账本，随时切换。每本账有自己的流水、账户与备份。</p>
+<ul>
+<li>切换账本后，总览、流水、资产全部跟着换；不会把两本账混在一起。</li>
+<li>云端会为每本账保存一份目录信息；重装后可以从「云端账本」恢复。</li>
+<li>测试账本建议单独建，不要往主账本里灌测试数据。</li>
+</ul>
+`},
+iphone: {t:"iPhone 端", h:`
+<p>手机与电脑同口径，另有三项手机独有能力：</p>
+<ul>
+<li><b>一句话记</b>：输入一句自然语言，本机解析成表单。</li>
+<li><b>语音记账</b>：只预填表单，不直接落库，确认后才保存；音频不上传。</li>
+<li><b>图片识账</b>：把账单截图复制到剪贴板或从相册选一张，本机 Vision 识别金额、商户、日期、收付款账户与分类，弹出可编辑确认表。图片不出手机。</li>
+</ul>
+<p>手机校准在派生模式下只落一条调整流水，随流水同步，不会在电脑端重复记一笔。编辑账户只改你动过的字段，账单日、还款口径、临时额度不会被清空。</p>
+`},
+appearance: {t:"主题与外观", h:`
+<p>设置 → 外观：白、黑、丁未·朱笺、万圣节、赛博·像素五套主题，全部免费。可以选最多三套摆在总览顶部直接切。</p>
+<ul>
+<li>主题不跟随系统，白/黑随时切；深色主题逐页适配，不是简单反色。</li>
+<li>字号有档位；隐私模式把金额换成圆点，也可以只遮住某些模块。</li>
+<li>万圣节主题的藤蔓、南瓜、幽灵都是静态绘制，不会让界面持续重绘。</li>
+</ul>
+<img src="img/manual/settings-appearance.png" alt="外观设置">
+`},
+privacy: {t:"隐私与权限", h:`
+<p>账本保存在本机文件里；不注册、不上传、没有广告 SDK。</p>
+<ul>
+<li>图片识别在本机用系统 Vision 完成，图片不上传；相册只读取你选中的那一张。</li>
+<li>语音只在本机识别，音频不上传；识别结果由你确认后才保存。</li>
+<li>CloudKit 只传白名单字段，不含余额、密钥、OCR 原文与图片路径。</li>
+<li>API 密钥加密后只存本机，不写账本、不同步。</li>
+</ul>
+<p>完整条款见 <a href="privacy.html">隐私政策</a>。</p>
+`},
+troubleshoot: {t:"钱对不上时按这个顺序查", h:`
+<ol>
+<li><b>先确认打开的是哪本账</b>：设置里看「当前账本」路径；命令行运行 <code>acct where</code> 可看各副本的笔数与修改时间。</li>
+<li><b>看余额口径</b>：设置 → 账本与备份 →「余额 = 期初 + 流水」。开着时手改会被下一条流水覆盖；关掉才能手改。</li>
+<li><b>看退款口径</b>：支出是净额（支出减退款），不是毛额；对不上时先查当月有没有退款。</li>
+<li><b>看重复</b>：同一天同金额同账户会被去重拦住，提示里点「仍然记一笔」才能记第二笔。</li>
+<li><b>看转账配对</b>：转账/还款必须有对方账户且不能自转；命令行 <code>acct check-transfers</code> 可以体检。</li>
+<li><b>看同步</b>：两台设备先对「上次同步」时间，再点「立即同步」；仍不一致就看冲突记录。</li>
+</ol>
+<div class="tip">还是对不上：把「设置 → 关于与指南 → 打开日志」里的最近日志，连同 App 版本、设备型号、复现步骤发到 support@qingx.org.cn。不要发送完整账本或含卡号的文件。</div>
+`}
+};
+
+const ORDER = GROUPS.flatMap(g => g[1]);
+const $ = s => document.querySelector(s);
+const art = $("#kbArticle"), nav = $("#kbNav");
+
+function esc(s){return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function plain(html){const d=document.createElement("div");d.innerHTML=html;return d.textContent}
+
+function renderNav(q=""){
+  q=q.trim().toLowerCase();
+  let html="";
+  for(const [g,ids] of GROUPS){
+    const hits=ids.filter(id=>!q||A[id].t.toLowerCase().includes(q)||plain(A[id].h).toLowerCase().includes(q));
+    if(!hits.length) continue;
+    html+=`<div class="kb-group">${esc(g)}</div><ul class="kb-nav">`;
+    for(const id of hits) html+=`<li><a href="#/${id}" data-id="${id}">${esc(A[id].t)}</a></li>`;
+    html+="</ul>";
+  }
+  nav.innerHTML=html||`<p style="color:var(--sub);font-size:14px">没有匹配的条目，换个词试试。</p>`;
+  mark();
+}
+function mark(){
+  const id=(location.hash||"#/start").replace(/^#\//,"");
+  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
+}
+function render(){
+  const id=(location.hash||"#/start").replace(/^#\//,"")||"start";
+  const a=A[id]||A.start;
+  const gi=GROUPS.find(g=>g[1].includes(id))||GROUPS[0];
+  art.innerHTML=`<p class="crumb">${esc(gi[0])}</p><h1>${esc(a.t)}</h1>${a.h}`;
+  const i=ORDER.indexOf(id);
+  $("#kbPrev").style.visibility=i>0?"visible":"hidden";
+  $("#kbPrev").href=i>0?`#/${ORDER[i-1]}`:"#/";
+  $("#kbNext").style.visibility=i<ORDER.length-1?"visible":"hidden";
+  $("#kbNext").href=i<ORDER.length-1?`#/${ORDER[i+1]}`:"#/";
+  mark(); window.scrollTo({top:0,behavior:"instant"});
+  document.title=a.t+" · 三亩记账使用手册";
+}
+$("#kbSearch").addEventListener("input",e=>renderNav(e.target.value));
+$("#kbToggle").addEventListener("click",()=>$("#kb").classList.toggle("side-open"));
+addEventListener("hashchange",render);
+renderNav();render();
+</script>
+</body>
+</html>

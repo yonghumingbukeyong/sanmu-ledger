@@ -1,0 +1,152 @@
+/* 三亩记账 · 官网样式（2026-12-03 重做） */
+:root{
+  --paper:#FBF7EE; --paper-2:#F5EEE0; --card:#FFFFFF;
+  --ink:#241B17; --sub:#6E5E52; --line:#E6DCCB;
+  --red:#A63A2B; --red-deep:#7F2A1F; --gold:#B08E66; --green:#3F6B4A;
+  --shadow:0 18px 50px rgba(63,42,26,.10);
+  --radius:18px;
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--red);text-decoration:none}
+a:hover{color:var(--red-deep)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* 顶部导航 */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(251,247,238,.9);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.topnav .inner{max-width:var(--max);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Kaiti SC","STKaiti",serif;font-size:21px;font-weight:700;color:var(--red);letter-spacing:.5px}
+.brand .seal{width:26px;height:26px;border-radius:7px;background:var(--red);color:#fff;font-size:15px;display:grid;place-items:center;font-family:"Songti SC",serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.topnav nav{display:flex;gap:22px;margin-left:auto}
+.topnav nav a{color:var(--sub);font-size:14.5px}
+.topnav nav a:hover{color:var(--red)}
+.cta{background:var(--red);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+.cta:hover{background:var(--red-deep);color:#fff}
+
+/* 首屏 */
+.hero{padding:62px 0 46px}
+.hero .row{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:.18em;font-size:12.5px;margin:0 0 14px}
+.hero h1{font-family:"Kaiti SC","STKaiti",serif;font-size:52px;line-height:1.22;letter-spacing:-.5px;margin:0 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:17.5px;color:var(--sub);max-width:34em;margin:0 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-size:15px;border:1px solid transparent;transition:.18s}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(166,58,43,.22)}
+.btn-primary:hover{background:var(--red-deep);color:#fff;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--gold);color:var(--red)}
+.note{color:var(--sub);font-size:13px;margin:16px 0 0}
+
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone-stage:before{content:"";position:absolute;inset:8% 4% 4%;background:radial-gradient(closest-side,rgba(176,142,102,.20),transparent 72%);filter:blur(6px)}
+.phone{position:relative;width:min(320px,86%);border-radius:44px;padding:9px;background:linear-gradient(160deg,#2b2320,#0e0b0a);box-shadow:0 30px 70px rgba(36,27,23,.28)}
+.phone img{border-radius:36px}
+.phone:after{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:78px;height:20px;border-radius:12px;background:#0b0908;opacity:.85}
+
+/* 区块 */
+section{padding:56px 0}
+section.alt{background:var(--paper-2)}
+.section-head{max-width:640px;margin:0 0 34px}
+.section-head h2{font-family:"Kaiti SC","STKaiti",serif;font-size:38px;line-height:1.32;margin:0 0 12px;letter-spacing:-.3px}
+.section-head p{color:var(--sub);margin:0;font-size:16px}
+.grid{display:grid;gap:18px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{font-family:"Kaiti SC",serif;font-size:20px;margin:0 0 8px}
+.card p{color:var(--sub);font-size:15px;margin:0}
+.ico{width:26px;height:26px;color:var(--red);margin-bottom:14px}
+
+/* 功能左右排 */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin:44px 0}
+.row2:first-of-type{margin-top:0}
+.row2 .copy h3{font-family:"Kaiti SC",serif;font-size:28px;margin:0 0 10px}
+.row2 .copy p{color:var(--sub);margin:0 0 14px}
+.row2 ul{padding-left:20px;color:var(--sub);margin:0}
+.row2 ul li{margin:6px 0}
+.shot-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.shot-card img{border-radius:12px}
+
+/* 主题 */
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.themes figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.themes img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.themes figcaption{padding:9px 10px;font-size:13px;color:var(--sub);text-align:center}
+
+/* 价格 */
+.price{display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(140deg,#FFFDF8,#F6EDDC);border:1px solid var(--line);border-radius:24px;padding:34px 36px}
+.price .amount{font-family:"Kaiti SC",serif;font-size:56px;color:var(--red);line-height:1}
+.price .amount small{font-size:18px;color:var(--sub);font-family:-apple-system,sans-serif}
+.price ul{list-style:none;padding:0;margin:0;color:var(--sub);font-size:14.5px;display:grid;gap:6px}
+
+/* FAQ */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.faq p{color:var(--sub);margin:10px 0 0}
+
+/* 法律页 */
+.doc{max-width:820px;margin:0 auto;padding:48px 24px 64px}
+.doc h1{font-family:"Kaiti SC",serif;font-size:34px;margin:0 0 6px}
+.doc .meta{color:var(--sub);font-size:13.5px;margin:0 0 28px}
+.doc h2{font-size:19px;margin:30px 0 8px;padding-left:10px;border-left:3px solid var(--gold)}
+.doc p,.doc li{color:#3a2e28;font-size:15px}
+.doc ul{padding-left:22px}
+
+/* 知识库 */
+.kb{max-width:1180px;margin:0 auto;padding:34px 24px 72px;display:grid;grid-template-columns:288px 1fr;gap:34px;align-items:start}
+.kb-side{position:sticky;top:82px;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.kb-search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;outline:none;color:var(--ink)}
+.kb-search:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,142,102,.14)}
+.kb-group{margin:20px 0 4px;color:var(--gold);font-size:12px;letter-spacing:.14em}
+.kb-nav{list-style:none;margin:0;padding:0}
+.kb-nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--sub);font-size:14.5px}
+.kb-nav a:hover{background:#fff;color:var(--ink)}
+.kb-nav a.on{background:#fff;color:var(--red);font-weight:600;box-shadow:inset 3px 0 0 var(--red)}
+.kb-main{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px;min-height:60vh;box-shadow:var(--shadow)}
+.kb-main h1{font-family:"Kaiti SC",serif;font-size:30px;margin:0 0 6px}
+.kb-main .crumb{color:var(--gold);font-size:12.5px;letter-spacing:.1em;margin:0 0 14px}
+.kb-main h2{font-size:20px;margin:26px 0 8px;padding-left:10px;border-left:3px solid var(--gold)}
+.kb-main p,.kb-main li{color:#3a2e28;font-size:15.2px}
+.kb-main ul{padding-left:22px}
+.kb-main img{border:1px solid var(--line);border-radius:10px;margin:12px 0;box-shadow:0 6px 18px rgba(63,42,26,.08)}
+.kb-main .tip{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--sub);margin:14px 0}
+.kb-foot{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:14px}
+.kb-toggle{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+
+/* 页脚 */
+footer.site{background:#221A16;color:#CBBFB2;padding:44px 0 34px;margin-top:20px}
+footer.site .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px}
+footer.site h4{color:#fff;font-family:"Kaiti SC",serif;font-size:17px;margin:0 0 10px}
+footer.site a{display:block;color:#CBBFB2;font-size:14px;margin:5px 0}
+footer.site a:hover{color:#fff}
+footer.site .legal{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:12px}
+footer.site .legal a{display:inline-flex;align-items:center;gap:5px;margin:0;color:#A99B8D}
+footer.site .legal img{width:16px;height:18px}
+
+@media (max-width:920px){
+  .hero .row,.row2{grid-template-columns:1fr}
+  .grid.three,.grid.four{grid-template-columns:1fr 1fr}
+  .themes{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:40px}
+  .price{flex-direction:column;align-items:flex-start}
+  .kb{grid-template-columns:1fr;padding-top:20px}
+  .kb-side{position:static;max-height:none;display:none}
+  .kb.side-open .kb-side{display:block}
+  .kb-toggle{display:inline-flex}
+  .kb-main{padding:24px 20px}
+  footer.site .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .grid.three,.grid.four{grid-template-columns:1fr}
+  .topnav nav{display:none}
+  .hero{padding-top:36px}
+  .hero h1{font-size:34px}
+}
