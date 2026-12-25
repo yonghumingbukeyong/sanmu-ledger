@@ -1,90 +1,128 @@
 {
- "versions": {
-  "1.1.6": {
-   "zh-Hans": [
-    "新增本位币：支持 11 种币种，按你的地区默认选择，选定后整本账按该币种显示",
-    "Excel 导入导出覆盖全部 10 张表，分类也能导入；新增「下载导入模板」，带示例、说明和下拉选项",
-    "同步开关更严格：关闭自动同步后，下拉刷新也不会去云端拉数据",
-    "修复 iOS 上导出、下载模板、分享简报点了没反应的问题",
-    "默认设置里显示当前本位币"
-   ],
-   "en": [
-    "Base currency: choose from 11 currencies, defaulted by your region; the whole ledger displays in it",
-    "Excel import and export now cover all 10 sheets, including categories; new Download Import Template with examples, notes and dropdowns",
-    "Stricter sync switch: with auto sync off, pull-to-refresh no longer touches the cloud",
-    "Fix: on iOS, export, template download and PDF brief sharing did nothing when tapped",
-    "Defaults now show the current base currency"
-   ],
-   "zh-Hant": [
-    "新增本位幣：支援 11 種幣種，依你的地區預設選擇，選定後整本帳按該幣種顯示",
-    "Excel 匯入匯出涵蓋全部 10 張表，分類也能匯入；新增「下載匯入範本」，含範例、說明與下拉選項",
-    "同步開關更嚴格：關閉自動同步後，下拉重新整理也不會向雲端拉取資料",
-    "修復 iOS 上匯出、下載範本、分享簡報點了沒反應的問題",
-    "預設設定中顯示目前本位幣"
-   ],
-   "ar": [
-    "العملة الأساسية: 11 عملة متاحة، تُحدَّد افتراضيًا حسب منطقتك، ويُعرض الدفتر كله بهذه العملة",
-    "استيراد Excel وتصديره يشملان الآن جميع الجداول العشرة، بما فيها التصنيفات؛ جديد: «تنزيل قالب الاستيراد» مع أمثلة وملاحظات وقوائم منسدلة",
-    "مفتاح المزامنة أكثر صرامة: عند إيقاف المزامنة التلقائية، لن يؤدي السحب للتحديث إلى جلب البيانات من السحابة",
-    "إصلاح: على iOS، لم يستجب النقر على التصدير أو تنزيل القالب أو مشاركة الموجز بصيغة PDF",
-    "تعرض الإعدادات الافتراضية العملة الأساسية الحالية"
-   ],
-   "ja": [
-    "本位通貨を追加：11 通貨に対応し、地域に応じて初期選択。選択後は帳簿全体がその通貨で表示されます",
-    "Excel のインポート・エクスポートが全 10 シートに対応し、カテゴリもインポート可能に。「インポート用テンプレートをダウンロード」を追加（サンプル、説明、ドロップダウン付き）",
-    "同期スイッチをより厳格に：自動同期をオフにすると、プル更新でもクラウドからデータを取得しません",
-    "iOS でエクスポート、テンプレートのダウンロード、PDF ブリーフの共有をタップしても反応しない問題を修正",
-    "デフォルト設定に現在の本位通貨を表示"
-   ],
-   "ko": [
-    "기준 통화 추가: 11개 통화 지원, 지역에 따라 기본 선택되며 선택 후 장부 전체가 해당 통화로 표시됩니다",
-    "Excel 가져오기·내보내기가 전체 10개 시트를 지원하고 카테고리도 가져오기 가능; 예시, 설명, 드롭다운이 포함된 「가져오기 템플릿 다운로드」 추가",
-    "동기화 스위치 강화: 자동 동기화를 끄면 당겨서 새로고침해도 클라우드에서 데이터를 가져오지 않습니다",
-    "iOS에서 내보내기, 템플릿 다운로드, PDF 브리프 공유를 눌러도 반응 없던 문제 수정",
-    "기본 설정에 현재 기준 통화 표시"
-   ],
-   "fr": [
-    "Devise de référence : 11 devises disponibles, sélection par défaut selon votre région ; une fois choisie, tout le registre s'affiche dans cette devise",
-    "L'import/export Excel couvre désormais les 10 feuilles, y compris les catégories ; nouveau « Télécharger le modèle d'import » avec exemples, notes et listes déroulantes",
-    "Interrupteur de synchronisation plus strict : si la synchro auto est désactivée, le pull-to-refresh n'interroge plus le cloud",
-    "Correctif : sur iOS, exporter, télécharger le modèle et partager le brief PDF ne réagissaient pas au toucher",
-    "Les réglages par défaut affichent la devise de référence actuelle"
-   ],
-   "de": [
-    "Basiswährung hinzugefügt: 11 Währungen, Standard je nach Region; nach Auswahl wird das gesamte Hauptbuch in dieser Währung angezeigt",
-    "Excel-Import/-Export deckt jetzt alle 10 Blätter ab, inkl. Kategorien; neu „Importvorlage herunterladen“ mit Beispielen, Hinweisen und Dropdowns",
-    "Strengerer Sync-Schalter: Bei deaktivierter automatischer Synchronisierung greift Pull-to-Refresh nicht mehr auf die Cloud zu",
-    "Fehlerbehebung: Unter iOS reagierten Export, Vorlagendownload und Teilen des PDF-Berichts nicht auf Tippen",
-    "In den Standardeinstellungen wird die aktuelle Basiswährung angezeigt"
-   ],
-   "es": [
-    "Moneda base: 11 monedas disponibles, se elige por defecto según tu región; al seleccionarla, todo el libro se muestra en esa moneda",
-    "La importación y exportación de Excel ya cubre las 10 hojas, incluidas las categorías; nueva opción «Descargar plantilla de importación» con ejemplos, notas y listas desplegables",
-    "Interruptor de sincronización más estricto: con la sincronización automática desactivada, deslizar para actualizar ya no consulta la nube",
-    "Corrección: en iOS, exportar, descargar la plantilla y compartir el resumen PDF no hacían nada al tocar",
-    "Los ajustes predeterminados muestran la moneda base actual"
-   ],
-   "it": [
-    "Valuta di base: 11 valute disponibili, selezionata in base alla regione; una volta scelta, l'intero registro viene visualizzato in quella valuta",
-    "Import/export Excel ora copre tutti i 10 fogli, incluse le categorie; nuovo «Scarica modello di importazione» con esempi, note e menu a discesa",
-    "Interruttore di sincronizzazione più rigoroso: con la sincronizzazione automatica disattivata, il pull-to-refresh non recupera più dati dal cloud",
-    "Correzione: su iOS, esportazione, download del modello e condivisione del brief PDF non rispondevano al tocco",
-    "Le impostazioni predefinite mostrano la valuta di base corrente"
-   ],
-   "pt": [
-    "Moeda base: 11 moedas disponíveis, selecionada por padrão conforme sua região; após escolher, todo o livro é exibido nessa moeda",
-    "Importação e exportação do Excel agora cobrem as 10 planilhas, incluindo categorias; novo «Baixar modelo de importação» com exemplos, notas e listas suspensas",
-    "Interruptor de sincronização mais rigoroso: com a sincronização automática desativada, o pull-to-refresh não busca mais dados na nuvem",
-    "Correção: no iOS, exportar, baixar o modelo e compartilhar o resumo em PDF não respondiam ao toque",
-    "As configurações padrão mostram a moeda base atual"
-   ],
-   "ru": [
-    "Базовая валюта: 11 валют, выбор по умолчанию по региону; после выбора вся книга отображается в этой валюте",
-    "Импорт и экспорт Excel теперь охватывает все 10 листов, включая категории; новый «Скачать шаблон импорта» с примерами, пояснениями и выпадающими списками",
-    "Более строгий переключатель синхронизации: при выключенной автосинхронизации обновление свайпом больше не обращается к облаку",
-    "Исправление: в iOS экспорт, загрузка шаблона и отправка PDF-сводки не реагировали на нажатие",
-    "В настройках по умолчанию показана текущая базовая валюта"
-   ]
+  "versions": {
+    "1.1.6": {
+      "zh-Hans": [
+        "新增本位币：支持 11 种币种，按你的地区默认选择，选定后整本账按该币种显示",
+        "Excel 导入导出覆盖全部 10 张表，分类也能导入；新增「下载导入模板」，带示例、说明和下拉选项",
+        "同步开关更严格：关闭自动同步后，下拉刷新也不会去云端拉数据",
+        "修复 iOS 上导出、下载模板、分享简报点了没反应的问题",
+        "默认设置里显示当前本位币"
+      ],
+      "en": [
+        "Base currency: choose from 11 currencies, defaulted by your region; the whole ledger displays in it",
+        "Excel import and export now cover all 10 sheets, including categories; new Download Import Template with examples, notes and dropdowns",
+        "Stricter sync switch: with auto sync off, pull-to-refresh no longer touches the cloud",
+        "Fix: on iOS, export, template download and PDF brief sharing did nothing when tapped",
+        "Defaults now show the current base currency"
+      ],
+      "zh-Hant": [
+        "新增本位幣：支援 11 種幣種，依你的地區預設選擇，選定後整本帳按該幣種顯示",
+        "Excel 匯入匯出涵蓋全部 10 張表，分類也能匯入；新增「下載匯入範本」，含範例、說明與下拉選項",
+        "同步開關更嚴格：關閉自動同步後，下拉重新整理也不會向雲端拉取資料",
+        "修復 iOS 上匯出、下載範本、分享簡報點了沒反應的問題",
+        "預設設定中顯示目前本位幣"
+      ],
+      "ar": [
+        "العملة الأساسية: 11 عملة متاحة، تُحدَّد افتراضيًا حسب منطقتك، ويُعرض الدفتر كله بهذه العملة",
+        "استيراد Excel وتصديره يشملان الآن جميع الجداول العشرة، بما فيها التصنيفات؛ جديد: «تنزيل قالب الاستيراد» مع أمثلة وملاحظات وقوائم منسدلة",
+        "مفتاح المزامنة أكثر صرامة: عند إيقاف المزامنة التلقائية، لن يؤدي السحب للتحديث إلى جلب البيانات من السحابة",
+        "إصلاح: على iOS، لم يستجب النقر على التصدير أو تنزيل القالب أو مشاركة الموجز بصيغة PDF",
+        "تعرض الإعدادات الافتراضية العملة الأساسية الحالية"
+      ],
+      "ja": [
+        "本位通貨を追加：11 通貨に対応し、地域に応じて初期選択。選択後は帳簿全体がその通貨で表示されます",
+        "Excel のインポート・エクスポートが全 10 シートに対応し、カテゴリもインポート可能に。「インポート用テンプレートをダウンロード」を追加（サンプル、説明、ドロップダウン付き）",
+        "同期スイッチをより厳格に：自動同期をオフにすると、プル更新でもクラウドからデータを取得しません",
+        "iOS でエクスポート、テンプレートのダウンロード、PDF ブリーフの共有をタップしても反応しない問題を修正",
+        "デフォルト設定に現在の本位通貨を表示"
+      ],
+      "ko": [
+        "기준 통화 추가: 11개 통화 지원, 지역에 따라 기본 선택되며 선택 후 장부 전체가 해당 통화로 표시됩니다",
+        "Excel 가져오기·내보내기가 전체 10개 시트를 지원하고 카테고리도 가져오기 가능; 예시, 설명, 드롭다운이 포함된 「가져오기 템플릿 다운로드」 추가",
+        "동기화 스위치 강화: 자동 동기화를 끄면 당겨서 새로고침해도 클라우드에서 데이터를 가져오지 않습니다",
+        "iOS에서 내보내기, 템플릿 다운로드, PDF 브리프 공유를 눌러도 반응 없던 문제 수정",
+        "기본 설정에 현재 기준 통화 표시"
+      ],
+      "fr": [
+        "Devise de référence : 11 devises disponibles, sélection par défaut selon votre région ; une fois choisie, tout le registre s'affiche dans cette devise",
+        "L'import/export Excel couvre désormais les 10 feuilles, y compris les catégories ; nouveau « Télécharger le modèle d'import » avec exemples, notes et listes déroulantes",
+        "Interrupteur de synchronisation plus strict : si la synchro auto est désactivée, le pull-to-refresh n'interroge plus le cloud",
+        "Correctif : sur iOS, exporter, télécharger le modèle et partager le brief PDF ne réagissaient pas au toucher",
+        "Les réglages par défaut affichent la devise de référence actuelle"
+      ],
+      "de": [
+        "Basiswährung hinzugefügt: 11 Währungen, Standard je nach Region; nach Auswahl wird das gesamte Hauptbuch in dieser Währung angezeigt",
+        "Excel-Import/-Export deckt jetzt alle 10 Blätter ab, inkl. Kategorien; neu „Importvorlage herunterladen“ mit Beispielen, Hinweisen und Dropdowns",
+        "Strengerer Sync-Schalter: Bei deaktivierter automatischer Synchronisierung greift Pull-to-Refresh nicht mehr auf die Cloud zu",
+        "Fehlerbehebung: Unter iOS reagierten Export, Vorlagendownload und Teilen des PDF-Berichts nicht auf Tippen",
+        "In den Standardeinstellungen wird die aktuelle Basiswährung angezeigt"
+      ],
+      "es": [
+        "Moneda base: 11 monedas disponibles, se elige por defecto según tu región; al seleccionarla, todo el libro se muestra en esa moneda",
+        "La importación y exportación de Excel ya cubre las 10 hojas, incluidas las categorías; nueva opción «Descargar plantilla de importación» con ejemplos, notas y listas desplegables",
+        "Interruptor de sincronización más estricto: con la sincronización automática desactivada, deslizar para actualizar ya no consulta la nube",
+        "Corrección: en iOS, exportar, descargar la plantilla y compartir el resumen PDF no hacían nada al tocar",
+        "Los ajustes predeterminados muestran la moneda base actual"
+      ],
+      "it": [
+        "Valuta di base: 11 valute disponibili, selezionata in base alla regione; una volta scelta, l'intero registro viene visualizzato in quella valuta",
+        "Import/export Excel ora copre tutti i 10 fogli, incluse le categorie; nuovo «Scarica modello di importazione» con esempi, note e menu a discesa",
+        "Interruttore di sincronizzazione più rigoroso: con la sincronizzazione automatica disattivata, il pull-to-refresh non recupera più dati dal cloud",
+        "Correzione: su iOS, esportazione, download del modello e condivisione del brief PDF non rispondevano al tocco",
+        "Le impostazioni predefinite mostrano la valuta di base corrente"
+      ],
+      "pt": [
+        "Moeda base: 11 moedas disponíveis, selecionada por padrão conforme sua região; após escolher, todo o livro é exibido nessa moeda",
+        "Importação e exportação do Excel agora cobrem as 10 planilhas, incluindo categorias; novo «Baixar modelo de importação» com exemplos, notas e listas suspensas",
+        "Interruptor de sincronização mais rigoroso: com a sincronização automática desativada, o pull-to-refresh não busca mais dados na nuvem",
+        "Correção: no iOS, exportar, baixar o modelo e compartilhar o resumo em PDF não respondiam ao toque",
+        "As configurações padrão mostram a moeda base atual"
+      ],
+      "ru": [
+        "Базовая валюта: 11 валют, выбор по умолчанию по региону; после выбора вся книга отображается в этой валюте",
+        "Импорт и экспорт Excel теперь охватывает все 10 листов, включая категории; новый «Скачать шаблон импорта» с примерами, пояснениями и выпадающими списками",
+        "Более строгий переключатель синхронизации: при выключенной автосинхронизации обновление свайпом больше не обращается к облаку",
+        "Исправление: в iOS экспорт, загрузка шаблона и отправка PDF-сводки не реагировали на нажатие",
+        "В настройках по умолчанию показана текущая базовая валюта"
+      ]
+    },
+    "1.1.9": {
+      "zh-Hans": [
+        "修复并优化了一些已知问题。"
+      ],
+      "en": [
+        "Bug fixes and general improvements."
+      ],
+      "zh-Hant": [
+        "修正並最佳化了一些已知問題。"
+      ],
+      "ar": [
+        "إصلاحات وتحسينات عامة."
+      ],
+      "ja": [
+        "既知の問題を修正し、改善しました。"
+      ],
+      "ko": [
+        "알려진 문제를 수정하고 개선했습니다."
+      ],
+      "fr": [
+        "Corrections de bugs et améliorations générales."
+      ],
+      "de": [
+        "Fehlerbehebungen und allgemeine Verbesserungen."
+      ],
+      "es": [
+        "Correcciones de errores y mejoras generales."
+      ],
+      "it": [
+        "Correzioni di bug e miglioramenti generali."
+      ],
+      "pt": [
+        "Correções de erros e melhorias gerais."
+      ],
+      "ru": [
+        "Исправления ошибок и общие улучшения."
+      ]
+    }
   }
- }
 }
